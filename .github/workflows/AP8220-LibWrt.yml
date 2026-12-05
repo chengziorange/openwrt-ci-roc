@@ -23,6 +23,6 @@ jobs:
       firmware_tag: AP8220
       kernel_file: kernel-6.12
       artifact_prefix: AP8220
-      manifest_file: libwrt-qualcommax-ipq807x.manifest
+      manifest_file: libwrt-qualcommax-ap8220.manifest
       release_summary: >-
         这是开启全功能NSS的6.12内核固件，默认主题为Aurora；该固件在ImmortalWrt的基础上，添加了额外的软件包cpufreq、ddns、upnp、wol、samba4、vlmcsd、autoreboot、uhttpd、diskman、hd-idle、acme、wireguard、watchcat、3cat，并添加了若干工具，具体详见AP8220.config和General.config。
