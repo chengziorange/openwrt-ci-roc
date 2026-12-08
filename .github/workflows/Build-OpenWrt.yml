@@ -310,7 +310,19 @@ jobs:
         cd "$OPENWRT_PATH"/bin/targets/*/*
         cp "$OPENWRT_PATH/.config" "$ARTIFACT_PREFIX.config"
         mv config.buildinfo "$ARTIFACT_PREFIX.config.buildinfo"
-        mv "$MANIFEST_FILE" "$ARTIFACT_PREFIX.manifest"
+        if [ -f "$MANIFEST_FILE" ]; then
+          mv "$MANIFEST_FILE" "$ARTIFACT_PREFIX.manifest"
+        else
+          actual_manifest="$(find . -maxdepth 1 -type f -name '*.manifest' -print -quit)"
+          if [ -z "$actual_manifest" ]; then
+            echo "Error: no .manifest file found in $PWD" >&2
+            ls -la
+            exit 1
+          fi
+          echo "::warning::Manifest '$MANIFEST_FILE' not found; using '$actual_manifest' instead."
+          mv "$actual_manifest" "$ARTIFACT_PREFIX.manifest"
+        fi
+
         case "$PACKAGE_EXTENSION" in
           apk | ipk) ;;
           *)
